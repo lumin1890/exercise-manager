@@ -1,0 +1,67 @@
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+        <title>Running Log</title>
+    </head>
+    <body>
+        <h1> Running Log</h1>
+        <form action="/workouts" method="POST">
+            <div>
+                <label>Date</label>
+                <input type="date" name="date">
+            </div>
+
+            <div>
+                <label>Workout Duration</label>
+                <input type ="number" name="duration" placeholder="min">
+            </div>
+
+            <div>
+                <label>Distance</label>
+                <input type="number" name="distance" step="0.1" placeholder="km">
+            </div>
+
+            <div>
+                <label>Average Heart Rate</label>
+                <input type="number" name="heartRate" placeholder="bpm">
+            </div>
+
+            <div>
+                <label>Cadence</label>
+                <input type="number" name="cadence" placeholder="spm">
+            </div>
+
+            <div>
+                <label>Memo</label>
+                <textarea name="memo" placeholder="Log your workout"></textarea>
+            </div>
+
+            <button type="submit">Add Workout</button>
+
+        </form>
+        <hr>
+        <h2>Workout List</h2>
+
+        <% if (workouts.length === 0) { %>
+            <p>No workout yet.</p>
+        <% } else { %>
+            <% workouts.forEach((workout) => { %>
+                <div>
+                 <p>Date: <%= workout.date.toLocaleDateString() %></p>
+                    <p>Duration: <%= workout.duration %> min</p>
+                    <p>Distance: <%= workout.distance %> km</p>
+                    <p>Average Heart Rate: <%= workout.heartRate %> bpm</p>
+                    <p>Cadence: <%= workout.cadence %> spm</p>
+                    <p>Memo: <%= workout.memo %></p>
+                    <a href="/workouts/<%= workout._id %>/edit">Edit</a>
+
+                    <form action="/workouts/<%= workout._id %>?_method=DELETE" method="POST">
+                        <button type="submit">Delete</button>
+                    </form>
+                    <hr>
+             </div>
+            <% }) %>
+        <% } %>
+    </body>
+</html>
