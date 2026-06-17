@@ -1,48 +1,52 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+    <link rel="stylesheet" href="/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Workout</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
     <h1>Edit Workout</h1>
-    <form action="/workouts/<%= workout._id %>?_method=PUT" method="POST">
-        <div>
+    <form action="/workouts/<%= workout._id %>?_method=PUT" method="POST" class="workout-form">
+        <div class="form-group">
             <label>Date</label>
             <input type="date" name="date" value="<%= workout.date.toISOString().split('T')[0] %>" required>
 
         </div>
 
-        <div>
+        <div class="form-group">
             <label>Workout Duration</label>
             <input type="number" name="duration" value="<%= workout.duration%>" min="1" max="1440" required>
 
         </div>
 
-        <div>
+        <div class="form-group">
             <label>Distance</label>
             <input type="number" name="distance" step="0.1" value="<%= workout.distance %>" min="0" max="50" required>
 
         </div>
 
-        <div>
+        <div class="form-group">
             <label>Average Heart Rate</label>
             <input type="number" name="heartRate" value="<%= workout.heartRate || '' %> " min="50" max="200">
         </div>
 
-        <div>
+        <div class="form-group">
             <label>Cadence</label>
             <input type="number" name="cadence" value="<%= workout.cadence || '' %>" min="100" max="250"> 
         </div>
 
-        <div>
+        <div class="form-group full-width">
             <label>Memo</label>
             <textarea name="memo"><%= workout.memo || '' %></textarea>
+        </div >
+        <div class="edit-actions">
+            <button type="submit" class="primary-button">Save Changes</button>
+            <a href="/" class="back-button">Back</a>
         </div>
-        <button type="submit">Edit workout</button>
     </form>
-    <a href="/">Back</a>
 </body>
 </html>

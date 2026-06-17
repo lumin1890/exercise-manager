@@ -2,17 +2,20 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+        <link rel="stylesheet" href="/style.css">
         <title>Running Log</title>
     </head>
     <body>
+        <main class="container">
+        <section class="card">
         <h1> Running Log</h1>
-        <form action="/workouts" method="POST">
-            <div>
+        <form action="/workouts" method="POST" class="workout-form">
+            <div class="form-group">
                 <label>Date</label>
                 <input type="date" name="date" required>
             </div>
 
-            <div>
+            <div class="form-group">
                 <label>Workout Duration</label>
                 <input type ="number"
                        name="duration" 
@@ -22,7 +25,7 @@
                        required>
             </div>
 
-            <div>
+            <div class="form-group">
                 <label>Distance</label>
                 <input type="number"
                        name="distance"
@@ -32,7 +35,7 @@
                        max="50">
             </div>
 
-            <div>
+            <div class="form-group">
                 <label>Average Heart Rate</label>
                 <input type="number"
                        name="heartRate"
@@ -41,7 +44,7 @@
                        max="200">
             </div>
 
-            <div>
+            <div class="form-group">
                 <label>Cadence</label>
                 <input type="number" 
                        name="cadence" 
@@ -50,36 +53,41 @@
                        max="250">
             </div>
 
-            <div>
+            <div class="form-group full-width">
                 <label>Memo</label>
                 <textarea name="memo" placeholder="Log your workout"></textarea>
             </div>
 
-            <button type="submit">Add Workout</button>
+            <button type="submit" class="primary-button">Add Workout</button>
 
         </form>
+        </section>
         <hr>
+        <section class="card">
         <h2>Workout List</h2>
 
         <% if (workouts.length === 0) { %>
             <p>No workout yet.</p>
         <% } else { %>
             <% workouts.forEach((workout) => { %>
-                <div>
+                <article class="workout-item">
                  <p>Date: <%= workout.date.toLocaleDateString() %></p>
                     <p>Duration: <%= workout.duration %> min</p>
                     <p>Distance: <%= workout.distance %> km</p>
                     <p>Average Heart Rate: <%= workout.heartRate %> bpm</p>
                     <p>Cadence: <%= workout.cadence %> spm</p>
                     <p>Memo: <%= workout.memo %></p>
-                    <a href="/workouts/<%= workout._id %>/edit">Edit</a>
+                    <div class="actions">
+                    <a href="/workouts/<%= workout._id %>/edit" class="edit-button">Edit</a>
 
                     <form action="/workouts/<%= workout._id %>?_method=DELETE" method="POST">
-                        <button type="submit">Delete</button>
+                        <button type="submit" class="delete-button">Delete</button>
                     </form>
-                    <hr>
-             </div>
+                    </div>
+                </article>
             <% }) %>
         <% } %>
+            </section>
+    </main>
     </body>
 </html>
