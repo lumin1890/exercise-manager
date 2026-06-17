@@ -9,27 +9,45 @@
         <form action="/workouts" method="POST">
             <div>
                 <label>Date</label>
-                <input type="date" name="date">
+                <input type="date" name="date" required>
             </div>
 
             <div>
                 <label>Workout Duration</label>
-                <input type ="number" name="duration" placeholder="min">
+                <input type ="number"
+                       name="duration" 
+                       placeholder="min"
+                       min="1"
+                       max="1440"
+                       required>
             </div>
 
             <div>
                 <label>Distance</label>
-                <input type="number" name="distance" step="0.1" placeholder="km">
+                <input type="number"
+                       name="distance"
+                       step="0.1" 
+                       placeholder="km"
+                       min="0"
+                       max="50">
             </div>
 
             <div>
                 <label>Average Heart Rate</label>
-                <input type="number" name="heartRate" placeholder="bpm">
+                <input type="number"
+                       name="heartRate"
+                       placeholder="bpm"
+                       min="50"
+                       max="200">
             </div>
 
             <div>
                 <label>Cadence</label>
-                <input type="number" name="cadence" placeholder="spm">
+                <input type="number" 
+                       name="cadence" 
+                       placeholder="spm"
+                       min="100"
+                       max="250">
             </div>
 
             <div>

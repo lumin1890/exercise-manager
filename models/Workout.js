@@ -6,17 +6,25 @@ const workoutSchema = new mongoose.Schema({
     },
     duration: {
         type: Number,
-        required: true
+        required: true,
+        min: 1,
+        max: 1440
     },
     distance: {
         type: Number,
-        required: true
+        required: true,
+        min: 0,
+        max: 50
     },
     heartRate: {
-        type: Number
+        type: Number,
+        min: 50,
+        max: 200
     },
     cadence: {
-        type: Number
+        type: Number,
+        min: 100,
+        max: 250
     },
     memo: {
         type: String

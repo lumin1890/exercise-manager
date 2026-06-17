@@ -17,24 +17,24 @@
 
         <div>
             <label>Workout Duration</label>
-            <input type="number" name="duration" value="<%= workout.duration%>" required>
+            <input type="number" name="duration" value="<%= workout.duration%>" min="1" max="1440" required>
 
         </div>
 
         <div>
             <label>Distance</label>
-            <input type="number" name="distance" step="0.1" value="<%= workout.distance %>" required>
+            <input type="number" name="distance" step="0.1" value="<%= workout.distance %>" min="0" max="50" required>
 
         </div>
 
         <div>
             <label>Average Heart Rate</label>
-            <input type="number" name="heartRate" value="<%= workout.heartRate || '' %>">
+            <input type="number" name="heartRate" value="<%= workout.heartRate || '' %> " min="50" max="200">
         </div>
 
         <div>
             <label>Cadence</label>
-            <input type="number" name="cadence" value="<%= workout.cadence || '' %>"> 
+            <input type="number" name="cadence" value="<%= workout.cadence || '' %>" min="100" max="250"> 
         </div>
 
         <div>

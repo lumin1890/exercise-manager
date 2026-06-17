@@ -80,8 +80,13 @@ try {
         heartRate: req.body.heartRate,
         cadence: req.body.cadence,
         memo: req.body.memo
-    });
-    res.redirect("/");
+    },
+    {runValidators: true
+
+    }
+);
+    
+res.redirect("/");
 }catch(error) {
     console.error(error);
     res.status(500).send("Failed to update workout.");
